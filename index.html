@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COK - Cookbook Of Ken</title>
+    <meta
+      name="description"
+      content="COK (Cookbook Of Ken): a mobile-first recipe cabinet backed by Google Sheets."
+    />
+    <meta name="theme-color" content="#b9492f" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="global-loading" class="global-loading" hidden aria-live="polite" aria-atomic="true">
+      <span class="global-loading__spinner" aria-hidden="true"></span>
+      <span id="global-loading-text">Loading...</span>
+    </div>
+
+    <main class="app-shell">
+      <header class="brand-header">
+        <h1>COK</h1>
+        <p>Cookbook Of Ken</p>
+      </header>
+
+      <section id="view-landing" class="view is-active" aria-labelledby="landing-title">
+        <h2 id="landing-title" class="sr-only">Landing</h2>
+        <div class="panel">
+          <button id="btn-add-new" class="action-btn">Add New Recipe</button>
+          <button id="btn-open-cookbook" class="action-btn ghost">Open Cookbook</button>
+        </div>
+      </section>
+
+      <section id="view-cookbook" class="view" aria-labelledby="cookbook-title">
+        <div class="toolbar">
+          <button id="btn-cookbook-back" class="mini-btn">Back</button>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search by name, protein, vegetable, ingredients"
+            aria-label="Search recipes"
+          />
+        </div>
+        <h2 id="cookbook-title">Cookbook</h2>
+        <p id="cookbook-status" class="status"></p>
+        <div id="cookbook-grid" class="cabinet-grid"></div>
+      </section>
+
+      <section id="view-recipe" class="view" aria-labelledby="recipe-title">
+        <div class="toolbar">
+          <button id="btn-recipe-back" class="mini-btn">Back</button>
+          <button id="btn-edit" class="mini-btn" hidden>Edit</button>
+        </div>
+
+        <article class="recipe-card">
+          <h2 id="recipe-title">Recipe</h2>
+          <p id="recipe-mode-label" class="mode-label"></p>
+
+          <form id="recipe-form" novalidate>
+            <label>
+              Name
+              <input id="field-name" name="name" required maxlength="120" />
+            </label>
+
+            <label>
+              Protein (comma-separated)
+              <input id="field-protein" name="protein" maxlength="300" />
+            </label>
+
+            <label>
+              Vegetable (comma-separated)
+              <input id="field-vegetable" name="vegetable" maxlength="300" />
+            </label>
+
+            <label>
+              Other Ingredients (comma-separated)
+              <input id="field-other" name="otherIngredients" maxlength="500" />
+            </label>
+
+            <label>
+              Instructions
+              <textarea id="field-instructions" name="instructions" rows="9" maxlength="8000"></textarea>
+            </label>
+
+            <p id="recipe-last-modified" class="muted"></p>
+
+            <div class="button-row">
+              <button id="btn-submit" type="submit" class="action-btn">Submit</button>
+              <button id="btn-discard" type="button" class="action-btn ghost">Discard</button>
+              <button id="btn-cancel-add" type="button" class="action-btn ghost">Cancel</button>
+              <button id="btn-delete" type="button" class="action-btn danger" hidden>Delete</button>
+            </div>
+          </form>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="passcode-modal">
+      <form id="passcode-form" method="dialog" class="modal-body">
+        <h3>Edit Lock</h3>
+        <p>Enter passcode to edit this recipe.</p>
+        <input id="passcode-input" type="password" inputmode="numeric" autocomplete="off" required />
+        <p id="passcode-status" class="status"></p>
+        <div class="button-row">
+          <button id="btn-passcode-submit" class="action-btn" type="submit">Unlock</button>
+          <button id="btn-passcode-cancel" class="action-btn ghost" type="button">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="config.js"></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>

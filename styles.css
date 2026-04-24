@@ -1,0 +1,254 @@
+:root {
+  --bg-1: #f7f3ea;
+  --bg-2: #efe4cb;
+  --ink: #192025;
+  --muted: #556066;
+  --accent: #b9492f;
+  --accent-2: #d98931;
+  --panel: #fffaf1;
+  --danger: #8f2a2a;
+  --shadow: 0 10px 35px rgba(40, 28, 9, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(217, 137, 49, 0.3), transparent 45%),
+    linear-gradient(165deg, var(--bg-1), var(--bg-2));
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+.global-loading {
+  position: fixed;
+  top: 0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(25, 32, 37, 0.9);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  font-size: 0.9rem;
+}
+
+.global-loading[hidden] {
+  display: none !important;
+}
+
+.global-loading__spinner {
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+body.is-loading .action-btn,
+body.is-loading .mini-btn,
+body.is-loading .cabinet-card {
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.app-shell {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.brand-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.brand-header h1 {
+  margin: 0;
+  letter-spacing: 0.12em;
+  font-size: clamp(2rem, 7vw, 2.8rem);
+}
+
+.brand-header p {
+  margin-top: 0.2rem;
+  color: var(--muted);
+}
+
+.view {
+  display: none;
+}
+
+.view.is-active {
+  display: block;
+  animation: fade-in 220ms ease-out;
+}
+
+.panel,
+.recipe-card,
+#view-cookbook {
+  background: var(--panel);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+}
+
+.toolbar {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.toolbar input {
+  flex: 1;
+  border: 1px solid #bcb3a1;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.6rem 0.7rem;
+}
+
+.action-btn,
+.mini-btn {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mini-btn {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.92rem;
+}
+
+.action-btn.ghost {
+  background: #f1e6cf;
+  color: #2c2c2c;
+}
+
+.action-btn.danger {
+  background: var(--danger);
+}
+
+.button-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.cabinet-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+}
+
+.cabinet-card {
+  border: 1px solid rgba(25, 32, 37, 0.15);
+  border-left: 6px solid var(--accent-2);
+  border-radius: 10px;
+  background: #fff;
+  padding: 0.75rem;
+  cursor: pointer;
+}
+
+.cabinet-card h3 {
+  margin: 0 0 0.3rem;
+}
+
+.cabinet-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.65rem;
+  border-radius: 9px;
+  border: 1px solid #bcb3a1;
+  font: inherit;
+}
+
+.mode-label,
+.status,
+.muted {
+  color: var(--muted);
+}
+
+dialog {
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  width: min(420px, 90vw);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.modal-body {
+  padding: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    padding: 1.5rem;
+  }
+
+  .cabinet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
